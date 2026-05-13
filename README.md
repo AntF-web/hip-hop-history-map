@@ -92,3 +92,10 @@ Timeline cards and the detail panel now try to load representative images dynami
 ## Audio examples
 
 Each timeline moment includes an external listening reference. The project does not host copyrighted audio files; buttons open YouTube search/context pages for legal, lightweight GitHub Pages hosting.
+
+
+## Social share preview image
+
+This version includes `og-image.png` and Open Graph/Twitter Card meta tags in `index.html`, so sharing the deployed site on social networks should show a large preview image.
+
+After publishing on GitHub Pages, some platforms may prefer an absolute image URL. If a platform does not pick up the image, replace `content="og-image.png"` with your full deployed URL, for example `https://your-user.github.io/your-repo/og-image.png`.
