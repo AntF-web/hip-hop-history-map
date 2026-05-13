@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="An interactive Leaflet world map timeline of key moments and cities in Hip-Hop history." />
+  <title>Hip-Hop History World Map Timeline</title>
+
+  <link rel="preconnect" href="https://unpkg.com" />
+  <link rel="preconnect" href="https://a.basemaps.cartocdn.com" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="noise" aria-hidden="true"></div>
+
+  <main class="app">
+    <section class="hero" aria-labelledby="page-title">
+      <div class="kicker">From block parties to global culture</div>
+      <h1 id="page-title">Hip-Hop <span class="gradient-text">World Map Timeline</span></h1>
+      <p class="intro">
+        A city-based interactive journey through Hip-Hop history: sound systems, Bronx block parties,
+        DJ innovation, political rap, gangsta rap, Southern movements, grime, drill, trap, and global mutations.
+      </p>
+    </section>
+
+    <div class="main-visual-grid">
+      <section class="map-shell" aria-labelledby="map-title">
+        <div class="map-topbar">
+          <div>
+            <h2 id="map-title">Interactive World Map</h2>
+            <p><b>Main element:</b> click markers or use the player to travel through Hip-Hop history. The yellow animated path draws the route from moment to moment.</p>
+          </div>
+          <span id="mapCount">0 mapped moments</span>
+        </div>
+
+        <div id="map" aria-label="Interactive world map of Hip-Hop history"></div>
+
+        <div class="player" aria-label="Timeline player">
+          <div class="player-controls">
+            <button id="prevBtn" type="button" title="Previous">⟵</button>
+            <button id="playBtn" type="button" title="Play">▶</button>
+            <button id="nextBtn" type="button" title="Next">⟶</button>
+          </div>
+          <input id="timelineRange" type="range" min="0" max="0" value="0" aria-label="Timeline progress" />
+          <div class="now-playing">
+            <strong id="playerTitle">Loading timeline...</strong>
+            <span id="playerMeta"></span>
+          </div>
+        </div>
+      </section>
+
+      <section class="timeline-shell" aria-labelledby="timeline-title">
+        <div class="timeline-topbar">
+          <span id="timeline-title"><b>Timeline:</b> click a card to jump on the map.</span>
+          <span id="visibleCount">0 visible</span>
+        </div>
+        <div class="timeline" id="timeline"></div>
+        <div class="empty" id="emptyState">No events match your search/filter.</div>
+      </section>
+    </div>
+
+    <aside class="controls" aria-label="Search and filters">
+      <h2>Explore</h2>
+      <input id="searchInput" class="search" type="search" placeholder="Search city, artist, movement, sound..." />
+      <div class="filter-grid" id="filters"></div>
+      <div class="legend">
+        <span><i class="dot origins"></i> Origins</span>
+        <span><i class="dot mainstream"></i> Mainstream</span>
+        <span><i class="dot regional"></i> Regional</span>
+        <span><i class="dot global"></i> Global</span>
+      </div>
+    </aside>
+
+    <section class="details-panel" id="detailsPanel" aria-live="polite">
+      <div>
+        <div class="details-meta" id="detailsMeta"></div>
+        <h2 id="detailsTitle"></h2>
+        <p id="detailsText"></p>
+      </div>
+      <div class="details-side">
+        <div class="sidebox detail-image-box">
+          <img id="detailsImage" class="details-image" alt="Selected timeline image" />
+          <div id="detailsImageCredit" class="image-credit">Image loading…</div>
+        </div>
+        <div class="sidebox audio-box">
+          <h4>Audio example</h4>
+          <div id="detailsAudioTitle" class="audio-title">Select a moment</div>
+          <p id="detailsAudioNote" class="audio-note">External listening reference appears here.</p>
+          <div class="audio-actions">
+            <a id="detailsAudioSearch" class="audio-link" href="#" target="_blank" rel="noopener">Search on YouTube</a>
+            <a id="detailsAudioWiki" class="audio-link secondary" href="#" target="_blank" rel="noopener">Context</a>
+          </div>
+        </div>
+        <div class="sidebox">
+          <h4>City chain</h4>
+          <div class="city-chain" id="cityChain"></div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      Built as a GitHub Pages-ready Leaflet project. Edit <code>app.js</code> to add more cities, scenes, coordinates, or local histories.
+    </footer>
+  </main>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
