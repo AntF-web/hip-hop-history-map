@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="750" viewBox="0 0 1200 750">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#5e5a8f"/>
+      <stop offset="55%" stop-color="#3b325e"/>
+      <stop offset="100%" stop-color="#221b38"/>
+    </linearGradient>
+    <linearGradient id="street" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#353046"/>
+      <stop offset="100%" stop-color="#181320"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="750" fill="url(#sky)"/>
+  <rect y="480" width="1200" height="270" fill="url(#street)"/>
+  <rect x="42" y="112" width="258" height="370" fill="#2d2841"/>
+  <rect x="310" y="78" width="234" height="404" fill="#3b3654"/>
+  <rect x="560" y="132" width="192" height="350" fill="#2e2a44"/>
+  <rect x="768" y="104" width="240" height="378" fill="#413b5d"/>
+  <rect x="1024" y="152" width="136" height="330" fill="#352f49"/>
+  <g fill="#f6dc7b" opacity=".86">
+    <rect x="74" y="150" width="34" height="44"/><rect x="125" y="150" width="34" height="44"/><rect x="176" y="150" width="34" height="44"/><rect x="227" y="150" width="34" height="44"/>
+    <rect x="74" y="223" width="34" height="44"/><rect x="125" y="223" width="34" height="44"/><rect x="176" y="223" width="34" height="44"/><rect x="227" y="223" width="34" height="44"/>
+    <rect x="340" y="114" width="34" height="46"/><rect x="390" y="114" width="34" height="46"/><rect x="440" y="114" width="34" height="46"/>
+    <rect x="340" y="186" width="34" height="46"/><rect x="390" y="186" width="34" height="46"/><rect x="440" y="186" width="34" height="46"/>
+    <rect x="798" y="141" width="34" height="44"/><rect x="850" y="141" width="34" height="44"/><rect x="902" y="141" width="34" height="44"/>
+    <rect x="798" y="214" width="34" height="44"/><rect x="850" y="214" width="34" height="44"/><rect x="902" y="214" width="34" height="44"/>
+  </g>
+  <rect x="0" y="452" width="1200" height="16" fill="#facc15" opacity=".45"/>
+  <g transform="translate(75,300)">
+    <rect x="0" y="80" width="180" height="125" rx="14" fill="#111" stroke="#eee" stroke-opacity=".2" stroke-width="4"/>
+    <circle cx="55" cy="142" r="33" fill="#262626" stroke="#facc15" stroke-width="7"/>
+    <circle cx="126" cy="142" r="33" fill="#262626" stroke="#19e6ff" stroke-width="7"/>
+    <rect x="42" y="18" width="92" height="72" rx="10" fill="#191532" stroke="#ff3ea5" stroke-width="5"/>
+  </g>
+  <g opacity=".98">
+    <g transform="translate(290,420)">
+      <ellipse cx="0" cy="0" rx="28" ry="14" fill="#0f0b18" opacity=".45"/>
+      <circle cx="0" cy="-70" r="24" fill="#f2c29c"/><rect x="-18" y="-45" width="36" height="58" rx="12" fill="#ff3ea5"/><rect x="-16" y="10" width="12" height="60" rx="6" fill="#3c2f4d"/><rect x="4" y="10" width="12" height="60" rx="6" fill="#3c2f4d"/><path d="M-28 -30 L-6 -6" stroke="#f2c29c" stroke-width="10" stroke-linecap="round"/><path d="M28 -12 L12 4" stroke="#f2c29c" stroke-width="10" stroke-linecap="round"/>
+    </g>
+    <g transform="translate(430,395)">
+      <ellipse cx="0" cy="22" rx="30" ry="14" fill="#0f0b18" opacity=".45"/>
+      <circle cx="0" cy="-62" r="23" fill="#8d5b3f"/><rect x="-20" y="-38" width="40" height="64" rx="12" fill="#facc15"/><rect x="-18" y="22" width="12" height="63" rx="6" fill="#1b1330"/><rect x="6" y="22" width="12" height="63" rx="6" fill="#1b1330"/><path d="M-34 -14 L-10 0" stroke="#8d5b3f" stroke-width="10" stroke-linecap="round"/><path d="M34 -28 L8 -6" stroke="#8d5b3f" stroke-width="10" stroke-linecap="round"/>
+    </g>
+    <g transform="translate(565,430)">
+      <ellipse cx="0" cy="8" rx="28" ry="14" fill="#0f0b18" opacity=".45"/>
+      <circle cx="0" cy="-66" r="23" fill="#d4a07a"/><rect x="-18" y="-40" width="36" height="60" rx="12" fill="#19e6ff"/><rect x="-18" y="18" width="12" height="62" rx="6" fill="#352847"/><rect x="6" y="18" width="12" height="62" rx="6" fill="#352847"/><path d="M-32 -22 L-10 -2" stroke="#d4a07a" stroke-width="10" stroke-linecap="round"/><path d="M32 -8 L8 6" stroke="#d4a07a" stroke-width="10" stroke-linecap="round"/>
+    </g>
+    <g transform="translate(720,408)">
+      <ellipse cx="0" cy="20" rx="30" ry="14" fill="#0f0b18" opacity=".45"/>
+      <circle cx="0" cy="-60" r="24" fill="#f2c29c"/><rect x="-18" y="-35" width="36" height="64" rx="12" fill="#76dd6a"/><rect x="-18" y="26" width="12" height="64" rx="6" fill="#352847"/><rect x="6" y="26" width="12" height="64" rx="6" fill="#352847"/><path d="M-34 -8 L-10 -2" stroke="#f2c29c" stroke-width="10" stroke-linecap="round"/><path d="M34 -16 L10 0" stroke="#f2c29c" stroke-width="10" stroke-linecap="round"/>
+    </g>
+    <g transform="translate(860,428)">
+      <ellipse cx="0" cy="8" rx="28" ry="14" fill="#0f0b18" opacity=".45"/>
+      <circle cx="0" cy="-66" r="23" fill="#8d5b3f"/><rect x="-18" y="-40" width="36" height="60" rx="12" fill="#ff7d3c"/><rect x="-18" y="18" width="12" height="62" rx="6" fill="#2c213c"/><rect x="6" y="18" width="12" height="62" rx="6" fill="#2c213c"/><path d="M-28 -28 L-10 -6" stroke="#8d5b3f" stroke-width="10" stroke-linecap="round"/><path d="M30 -6 L10 4" stroke="#8d5b3f" stroke-width="10" stroke-linecap="round"/>
+    </g>
+  </g>
+  <path d="M 510 288 Q 610 220 708 288" fill="none" stroke="#ff3ea5" stroke-width="5" stroke-linecap="round" opacity=".55"/>
+  <circle cx="538" cy="260" r="5" fill="#ff3ea5"/><circle cx="568" cy="245" r="5" fill="#19e6ff"/><circle cx="603" cy="237" r="5" fill="#facc15"/><circle cx="640" cy="236" r="5" fill="#ff3ea5"/><circle cx="673" cy="245" r="5" fill="#19e6ff"/>
+  <text x="58" y="80" fill="#facc15" font-family="Arial, Helvetica, sans-serif" font-size="38" font-weight="700" letter-spacing="3">EARLY 1970S</text>
+  <text x="58" y="704" fill="#ffffff" font-family="Arial, Helvetica, sans-serif" font-size="60" font-weight="900">Old-school Bronx block party</text>
+  <text x="58" y="736" fill="#ddd6fe" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700">Custom artwork for the timeline project</text>
+</svg>

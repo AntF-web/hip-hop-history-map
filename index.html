@@ -3,82 +3,75 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="An interactive Leaflet world map timeline of key moments and cities in Hip-Hop history." />
-  <title>Hip-Hop History World Map Timeline</title>
-  <meta property="og:title" content="Hip-Hop History World Map Timeline" />
-  <meta property="og:description" content="An interactive world map and timeline of key cities and moments in Hip-Hop history." />
+  <meta name="description" content="Explore the key moments and cities of Hip-Hop history in an interactive chronological timeline with photos and audio examples." />
+  <title>Hip-Hop History Timeline</title>
+  <meta property="og:title" content="Hip-Hop History Timeline" />
+  <meta property="og:description" content="An interactive chronological history of Hip-Hop with images and audio examples." />
   <meta property="og:type" content="website" />
   <meta property="og:image" content="og-image.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Hip-Hop History World Map Timeline" />
-  <meta name="twitter:description" content="Explore Hip-Hop history through an animated world map, timeline, images, and audio references." />
+  <meta name="twitter:title" content="Hip-Hop History Timeline" />
+  <meta name="twitter:description" content="Explore Hip-Hop history through a chronological timeline, images, and audio examples." />
   <meta name="twitter:image" content="og-image.png" />
 
-  <link rel="preconnect" href="https://unpkg.com" />
-  <link rel="preconnect" href="https://a.basemaps.cartocdn.com" />
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-  <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="style.css" />
 </head>
 <body>
   <div class="noise" aria-hidden="true"></div>
 
   <main class="app">
     <section class="hero" aria-labelledby="page-title">
-      <div class="kicker">From block parties to global culture</div>
-      <h1 id="page-title">Hip-Hop <span class="gradient-text">World Map Timeline</span></h1>
-      <p class="intro">
-        A city-based interactive journey through Hip-Hop history: sound systems, Bronx block parties,
-        DJ innovation, political rap, gangsta rap, Southern movements, grime, drill, trap, and global mutations.
-      </p>
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <div class="hero-top">
+            <div class="kicker" id="heroKicker">From block parties to global culture</div>
+            <div class="lang-switch" aria-label="Language switch">
+              <button class="lang-btn active" type="button" data-lang="en">EN</button>
+              <button class="lang-btn" type="button" data-lang="fr">FR</button>
+              <button class="lang-btn" type="button" data-lang="es">ES</button>
+            </div>
+          </div>
+          <h1 id="page-title"><span id="pageTitlePrefix">Hip-Hop</span> <span class="gradient-text" id="pageTitleAccent">History Timeline</span></h1>
+          <p class="intro" id="introText">
+            A city-based interactive journey through Hip-Hop history: sound systems, Bronx block parties,
+            DJ innovation, political rap, gangsta rap, Southern movements, grime, drill, trap, and global mutations.
+          </p>
+        </div>
+        <div class="hero-visual" aria-hidden="true">
+          <img src="assets/images/ghettoblaster-hero.png" alt="Stylized ghettoblaster artwork" class="hero-boombox" />
+        </div>
+      </div>
     </section>
 
-    <div class="main-visual-grid">
-      <section class="map-shell" aria-labelledby="map-title">
-        <div class="map-topbar">
-          <div>
-            <h2 id="map-title">Interactive World Map</h2>
-            <p><b>Main element:</b> click markers or use the player to travel through Hip-Hop history. The yellow animated path draws the route from moment to moment.</p>
-          </div>
-          <span id="mapCount">0 mapped moments</span>
+    <section class="storyboard" aria-label="Chronological timeline">
+      <div class="player" aria-label="Timeline player">
+        <div class="player-controls">
+          <button id="prevBtn" type="button" title="Previous" aria-label="Previous moment">⟵</button>
+          <button id="playBtn" type="button" title="Play" aria-label="Play timeline">▶</button>
+          <button id="nextBtn" type="button" title="Next" aria-label="Next moment">⟶</button>
         </div>
-
-        <div id="map" aria-label="Interactive world map of Hip-Hop history"></div>
-
-        <div class="player" aria-label="Timeline player">
-          <div class="player-controls">
-            <button id="prevBtn" type="button" title="Previous">⟵</button>
-            <button id="playBtn" type="button" title="Play">▶</button>
-            <button id="nextBtn" type="button" title="Next">⟶</button>
-          </div>
-          <input id="timelineRange" type="range" min="0" max="0" value="0" aria-label="Timeline progress" />
-          <div class="now-playing">
-            <strong id="playerTitle">Loading timeline...</strong>
-            <span id="playerMeta"></span>
-          </div>
-        </div>
-      </section>
-
+        <input id="timelineRange" type="range" min="0" max="0" value="0" aria-label="Timeline progress" />
+        <div class="now-playing"><strong id="playerTitle">Loading timeline...</strong><span id="playerMeta"></span></div>
+      </div>
       <section class="timeline-shell" aria-labelledby="timeline-title">
-        <div class="timeline-topbar">
-          <span id="timeline-title"><b>Timeline:</b> click a card to jump on the map.</span>
-          <span id="visibleCount">0 visible</span>
-        </div>
+        <div class="timeline-topbar"><h2 id="timeline-title">Chronological timeline</h2><span id="visibleCount">0 moments</span></div>
+        <p class="timeline-hint" id="timelineHint">Scroll horizontally or use the player to explore history. Select a card to read more below.</p>
         <div class="timeline" id="timeline"></div>
         <div class="empty" id="emptyState">No events match your search/filter.</div>
       </section>
-    </div>
+    </section>
 
     <aside class="controls" aria-label="Search and filters">
-      <h2>Explore</h2>
+      <h2 id="exploreTitle">Explore</h2>
       <input id="searchInput" class="search" type="search" placeholder="Search city, artist, movement, sound..." />
       <div class="filter-grid" id="filters"></div>
       <div class="legend">
-        <span><i class="dot origins"></i> Origins</span>
-        <span><i class="dot mainstream"></i> Mainstream</span>
-        <span><i class="dot regional"></i> Regional</span>
-        <span><i class="dot global"></i> Global</span>
+        <span id="legendOrigins"><i class="dot origins"></i> Origins</span>
+        <span id="legendMainstream"><i class="dot mainstream"></i> Mainstream</span>
+        <span id="legendRegional"><i class="dot regional"></i> Regional</span>
+        <span id="legendGlobal"><i class="dot global"></i> Global</span>
       </div>
     </aside>
 
@@ -94,7 +87,7 @@
           <div id="detailsImageCredit" class="image-credit">Image loading…</div>
         </div>
         <div class="sidebox audio-box">
-          <h4>Audio example</h4>
+          <h4 id="audioBoxTitle">Audio example</h4>
           <div id="detailsAudioTitle" class="audio-title">Select a moment</div>
           <p id="detailsAudioNote" class="audio-note">External listening reference appears here.</p>
           <div class="audio-actions">
@@ -103,18 +96,17 @@
           </div>
         </div>
         <div class="sidebox">
-          <h4>City chain</h4>
+          <h4 id="cityChainTitle">City chain</h4>
           <div class="city-chain" id="cityChain"></div>
         </div>
       </div>
     </section>
 
-    <footer>
-      Built as a GitHub Pages-ready Leaflet project. Edit <code>app.js</code> to add more cities, scenes, coordinates, or local histories.
+    <footer id="footerText">
+      Built as a GitHub Pages-ready chronological timeline. Edit <code>app.js</code> to add moments and audio references.
     </footer>
   </main>
 
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
